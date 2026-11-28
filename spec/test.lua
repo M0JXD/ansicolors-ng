@@ -1,4 +1,4 @@
--- Busted Tests for ansicolors
+-- Busted Tests for ansicolors.lua
 local ansicolors = require('ansicolors')
 
 local c27 = string.char(27)

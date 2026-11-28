@@ -1,6 +1,6 @@
 # ansicolors
 
-ANSI Escape Terminal Colors for Lua.
+ANSI Terminal Colors for Lua.
 
 
 *ansicolors.lua* is a simple Lua module for printing to the console in color.
@@ -21,7 +21,7 @@ which works exactly the same but without adding the reset codes at each end of t
 
 ## Testing
 
-Tests are currently unimplemented. I intend to use Busted or roll my own.
+The original Telescope tests have been ported to Busted.
 
 
 <a id="ansicolors.__call"></a>

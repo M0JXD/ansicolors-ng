@@ -19,7 +19,7 @@
 --
 -- ## Testing
 --
--- Tests are currently unimplemented. I intend to use Busted or roll my own.
+-- The original Telescope tests have been ported to Busted.
 --
 -- @module ansicolors
 local M = {}
@@ -102,7 +102,7 @@ end
 
 --- Apply terminal colors with automatic reset.
 -- @param str String with %{key} entries to color in.
--- @return  String with keys replaced for terminal sequences.
+-- @return String with keys replaced for terminal sequences.
 local function ansicolors(str)
 	str = tostring(str or '')
 	return replaceCodes('%{reset}' .. str .. '%{reset}')
@@ -118,7 +118,7 @@ M.noReset = replaceCodes
 --- Apply terminal colors with automatic reset (*__call* metamethod).
 -- @function __call
 -- @param str String with %{key} entries to color in.
--- @return  String with keys replaced for terminal sequences.
+-- @return String with keys replaced for terminal sequences.
 return
 	setmetatable(M, {__call = function(_, str) return ansicolors(str) end})
 

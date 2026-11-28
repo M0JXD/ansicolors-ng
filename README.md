@@ -1,70 +1,78 @@
-# ansicolors.lua
+# ansicolors
 
-*ansicolors* is a simple Lua module for printing to the console in color.
-This version is forked to add detection for Windows Terminal, which now supports ANSI codes.
+ANSI Terminal Colors for Lua.
 
-## Installation
 
-Put the file ansicolors.lua somewhere where your Lua interpreter will be able to find it. Then:
-
-`local ansicolors = require 'ansicolors'`
+*ansicolors.lua* is a simple Lua module for printing to the console in color.
+This is a fork to add detection for new terminals that support ANSI codes (e.g. Windows Terminal).
 
 ## Usage
 
 ```lua
-local colors = require 'ansicolors'
+local colors = require('ansicolors')
 print(colors('%{red}hello'))
 print(colors('%{redbg}hello%{reset}'))
 print(colors('%{bright red underline}hello'))
 ```
 
-The colors function makes sure that color attributes are reset at each end of the generated string.
-If you want to generate complex strings piece-by-piece, use colors.noReset, which works exactly the same, but without adding the reset codes at each end of the string.
+The `colors()` function ensures that color attributes are reset at each end of the generated string.
+If you want to generate complex strings piece-by-piece, use `colors.noReset()`,
+which works exactly the same but without adding the reset codes at each end of the string.
 
 ## Testing
 
-This application uses telescope in order to perform the tests. Install telescope, and then execute
+The original Telescope tests have been ported to Busted.
 
-`tsc specs/ansicolors_spec.lua`
 
-Notice that the tests will only work on an ANSI-compatible machine (windows isn’t ANSI-compatible)
+<a id="ansicolors.__call"></a>
+## `ansicolors.__call`(*str*)
 
-## Windows
+Apply terminal colors with automatic reset (*__call* metamethod).
 
-Windows console, by default, isn’t capable of handling ANSI color codes correctly.
-This library tries to detect whether it is on a windows machine (by looking at package.path) 
-and in that case it suppresses all ANSI control characters (the text appears devoid of color, but legible).
+Parameters:
+- *str*:  String with %{key} entries to color in.
 
-## Valid attribute list:
+Returns: String with keys replaced for terminal sequences.
 
-### Misc. attributes:
+<a id="ansicolors.keys"></a>
+## `ansicolors.keys`
 
-- reset
-- bright
-- dim
-- underline
-- blink
-- reverse
-- hidden
+ANSI Keys.
 
-### Foreground colors:
+Fields:
+- `reset`: Reset any previously applied colors.
+- `bright`: Make foreground color bright (bold).
+- `dim`: Make foreground color dim.
+- `underline`: Underline text.
+- `blink`: Make text blink.
+- `reverse`: Reverse foreground and background.
+- `hidden`: Make text hidden.
+- `black`: Set foreground to black.
+- `red`: Set foreground to red.
+- `green`: Set foreground to green.
+- `yellow`: Set foreground to yellow.
+- `blue`: Set foreground to blue.
+- `magenta`: Set foreground to magenta.
+- `cyan`: Set foreground to cyan.
+- `white`: Set foreground to white.
+- `blackbg`: Set background to black.
+- `redbg`: Set background to red.
+- `greenbg`: Set background to green.
+- `yellowbg`: Set background to yellow.
+- `bluebg`: Set background to blue.
+- `magentabg`: Set background to magenta.
+- `cyanbg`: Set background to cyan.
+- `whitebg`: Set background to white.
 
-- black
-- red
-- green
-- yellow
-- blue
-- magenta
-- cyan
-- white
+<a id="ansicolors.noReset"></a>
+## `ansicolors.noReset`(*str*)
 
-### Background colors:
+Replaces %{key} codes.
 
-- blackbg
-- redbg
-- greenbg
-- yellowbg
-- bluebg
-- magentabg
-- cyanbg
-- whitebg
+Parameters:
+- *str*:  String with %{key} entries to color in.
+
+Returns: String with keys replaced for terminal sequences.
+
+
+

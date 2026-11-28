@@ -1,4 +1,4 @@
-# ansicolors
+# ANSI Colors
 
 ANSI Terminal Colors for Lua.
 
@@ -73,6 +73,3 @@ Parameters:
 - *str*:  String with %{key} entries to color in.
 
 Returns: String with keys replaced for terminal sequences.
-
-
-
